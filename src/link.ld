@@ -1,0 +1,5 @@
+ENTRY(loader)
+
+SECTIONS{
+    
+}
