@@ -26,10 +26,7 @@ align 4
     dd FLAGS
     dd CHECKSUM
 
-loader:
-    mov eax, 0xCAFEBABE
-.loop:
-    jmp .loop
+
 
 mov esp, kernel_stack + KERNEL_STACK_SIZE
 
@@ -39,3 +36,9 @@ push dword 3
 push dword 2
 push dword 1
 call sum_of_three
+
+
+loader:
+    mov eax, 0xCAFEBABE
+.loop:
+    jmp .loop
