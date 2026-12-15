@@ -1,14 +1,14 @@
 global loader
-extern sum_of_three
+extern kmain
 
-;variables 
+;constantes 
 
 MAGIC_NUMBER equ 0x1BADB002
 FLAGS        equ 0x0
 CHECKSUM     equ -MAGIC_NUMBER
 
 
-; asigna la memoria
+; asigna la pila
 
 KERNEL_STACK_SIZE equ 4096
 
@@ -20,25 +20,23 @@ kernel_stack:
 
 ; parte ejecutable 
 
-section .text:
+section .text
 align 4
     dd MAGIC_NUMBER
     dd FLAGS
     dd CHECKSUM
 
-
-
-mov esp, kernel_stack + KERNEL_STACK_SIZE
-
-
-
-push dword 3
-push dword 2
-push dword 1
-call sum_of_three
-
-
 loader:
     mov eax, 0xCAFEBABE
+    mov esp, kernel_stack + KERNEL_STACK_SIZE
+    
+
+
+;argumentos y llamados a c
+
+call kmain
+
+
+
 .loop:
     jmp .loop
