@@ -1,6 +1,6 @@
 OBJECTS = kernel/bin/loader.o kernel/bin/kmain.o
 CC = gcc
-CFLAGS = -m32 -nostdlib -nostdinc -fno-builtin -fno-stack-protector \
+CFLAGS = -m32 -nostdlib -ffreestanding -fno-builtin -fno-stack-protector \
          -nostartfiles -nodefaultlibs -Wall -Wextra -Werror -c
 LDFLAGS = -T kernel/link.ld -melf_i386
 AS = nasm

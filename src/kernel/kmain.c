@@ -1,13 +1,14 @@
-struct example
-{
-    unsigned char config;
-    unsigned short address;
-    unsigned char index;
-} __attribute__((packed));
+#include "../drivers/vga_driver/vgaDriver.c"
 
-
-int sum_of_three(int arg1, int arg2, int arg3){
-    return arg1 + arg2 + arg3;
+void kernel_loop(){
+	while(1){
+		
+		
+	}
 }
 
-//que de en el capitulo 4 que se llama salidas 
+int kmain(){
+	vgaClearAll();
+	vga_main();
+	return 0;
+}
